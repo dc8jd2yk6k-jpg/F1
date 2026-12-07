@@ -1,4 +1,4 @@
-import { DRIVERS, EVENTS, OFFICIAL_ORDER, type SeasonEvent } from './data';
+import { DRIVERS, EVENTS, OFFICIAL_ORDER, POINTS_LEFT, RACE_POINTS, SPRINT_POINTS, type SeasonEvent } from './data';
 
 // Championship tables after every event, computed once from the results.
 //
@@ -83,3 +83,27 @@ export function pointsByEvent(code: string): number[] {
 export function pointsSince(code: string, from: number): number {
   return pointsByEvent(code).slice(from).reduce((a, b) => a + b, 0);
 }
+
+/** Points still on offer after the first k events (the rest of the season as run, plus anything left to run). */
+function pointsAfter(k: number) {
+  const run = EVENTS.slice(k).reduce((s, ev) => s + (ev.type === 'race' ? RACE_POINTS[0] : SPRINT_POINTS[0]), 0);
+  return run + POINTS_LEFT;
+}
+
+/** Second place in the table as it stands, and its margin over third. */
+export const P2 = FINAL[1].code;
+export const P2_MARGIN = FINAL[1].points - FINAL[2].points;
+
+/**
+ * Index into EVENTS of the event after which second place could no longer be
+ * taken from its holder: their lead over third beat every point still on
+ * offer. Null while it is still open.
+ */
+export const P2_SECURED_AT: number | null = (() => {
+  for (let k = 1; k < TABLES.length; k++) {
+    const t = TABLES[k];
+    if (t[1].code !== P2) continue;
+    if (t[1].points - t[2].points > pointsAfter(k)) return k - 1;
+  }
+  return null;
+})();

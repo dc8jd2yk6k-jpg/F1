@@ -6,8 +6,8 @@ import { type Photo, photoFor } from './photos';
 
 // Which photograph sits behind the board, bar by bar. Each round's circuit
 // takes over on the downbeat its first event starts on (a sprint and its
-// Grand Prix share one venue and one continuous shot). After Austin, the
-// backdrop moves to the finale venue: that's where P2 will be decided.
+// Grand Prix share one venue and one continuous shot). After the latest
+// round, the backdrop moves to the finale venue: that's where P2 is decided.
 
 interface Leg {
   code: string;
@@ -20,7 +20,10 @@ for (const s of SLOTS) {
   const code = EVENTS[s.event].code;
   if (LEGS.at(-1)?.code !== code) LEGS.push({ code, photo: photoFor('venue', code), from: s.bar });
 }
-LEGS.push({ code: 'FINALE', photo: photoFor('finale', 'FINALE'), from: TODAY.from });
+const finale = photoFor('finale', 'FINALE');
+// When the last round run was at the finale venue (the season is over), its
+// shot simply carries on into the hold instead of cutting to the same photo.
+if (!finale || LEGS.at(-1)?.photo?.title !== finale.title) LEGS.push({ code: 'FINALE', photo: finale, from: TODAY.from });
 
 /** Dissolve length in bars. Ease-out, so the change is biggest on the downbeat itself. */
 const FADE = 0.3;
@@ -49,3 +52,5 @@ export function venueLayers(bar: number): PlateLayer[] {
 }
 
 export const FINALE_PHOTO = LEGS.at(-1)!.photo;
+/** Bar the finale shot started on, so later scenes continue its push-in. */
+export const FINALE_FROM = LEGS.at(-1)!.from;

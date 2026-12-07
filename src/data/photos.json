@@ -147,11 +147,8 @@
    "categories": [
     "All media needing categories as of 2026",
     "CC-BY-4.0",
-    "Creative Commons Attribution 4.0 missing SDC copyright license",
-    "Creative Commons Attribution missing SDC copyright status",
     "Media needing categories as of 27 May 2026",
-    "Self-published work",
-    "Self-published work missing SDC copyright license"
+    "Self-published work"
    ]
   },
   {
@@ -305,9 +302,6 @@
    "categories": [
     "2026 Belgian Grand Prix",
     "CC-BY-4.0",
-    "Creative Commons Attribution 4.0 missing SDC copyright license",
-    "Creative Commons Attribution missing SDC copyright status",
-    "Flickr images missing SDC copyright status",
     "Flickr images missing SDC inception",
     "Flickr images reviewed by FlickreviewR 2",
     "Haas VF-26 of Esteban Ocon",
@@ -467,8 +461,6 @@
    "categories": [
     "2026 Azerbaijan Grand Prix",
     "CC-BY-4.0",
-    "Creative Commons Attribution 4.0 missing SDC copyright license",
-    "Creative Commons Attribution missing SDC copyright status",
     "President.az",
     "Presidential Press and Information Office of Azerbaijan"
    ]
@@ -655,6 +647,69 @@
     "Aerial photographs of Autódromo de Interlagos",
     "CC-BY-2.0",
     "Flickr images reviewed by FlickreviewR 2"
+   ]
+  },
+  {
+   "id": "venue-qat",
+   "role": "venue",
+   "key": "QAT",
+   "file": "venue-qat.jpg",
+   "width": 1600,
+   "height": 1067,
+   "caption": "Lusail International Circuit by night (2013)",
+   "author": "Trinidade",
+   "authorFull": "Trinidade",
+   "license": "CC BY-SA 3.0",
+   "licenseFamily": "CC BY-SA",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Title_board_LIS.JPG",
+   "title": "File:Title board LIS.JPG",
+   "date": "2013-04-04 18:15:03",
+   "restrictions": "",
+   "focus": [
+    0.5,
+    0.45
+   ],
+   "changes": "resized; shown cropped, softened and colour-graded as a darkened backdrop",
+   "description": "Title board of the Losail International Circuit in Qatar",
+   "categories": [
+    "CC-BY-SA-3.0",
+    "Losail International Circuit",
+    "Self-published work",
+    "Taken with iPhone 4S"
+   ]
+  },
+  {
+   "id": "venue-abu",
+   "role": "venue",
+   "key": "ABU",
+   "file": "venue-abu.jpg",
+   "width": 1600,
+   "height": 1067,
+   "caption": "Yas Marina under lights (2010)",
+   "author": "JiteshJagadish",
+   "authorFull": "JiteshJagadish",
+   "license": "CC BY 2.0",
+   "licenseFamily": "CC BY",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Yas_Marina_circuit_by_night.jpg",
+   "title": "File:Yas Marina circuit by night.jpg",
+   "date": "2010-11",
+   "restrictions": "",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "changes": "resized; shown cropped, softened and colour-graded as a darkened backdrop",
+   "description": "Yas Marina circuit by night in 2010 (Sebastian Vettel – Robert Kubica – Kamui Kobayashi – Lewis Hamilton)",
+   "categories": [
+    "2010 Abu Dhabi Grand Prix",
+    "Automobile racing at night",
+    "CC-BY-2.0",
+    "Flickr images reviewed by FlickreviewR",
+    "Night in the United Arab Emirates",
+    "Sebastian Vettel in 2010",
+    "Taken with Nikon D90"
    ]
   },
   {
@@ -1038,8 +1093,6 @@
    "categories": [
     "2026 Dutch Grand Prix",
     "CC-BY-SA-4.0",
-    "Creative Commons Attribution-Share Alike 4.0 missing SDC copyright license",
-    "Creative Commons Attribution-Share Alike missing SDC copyright status",
     "Files by User:Stepro",
     "Files with coordinates missing SDC location of creation (52° N, 4° E)",
     "Personality rights warning",
@@ -1109,6 +1162,7 @@
     "CC-BY-SA-4.0",
     "Files by User:Stepro",
     "Files with coordinates missing SDC location of creation (52° N, 4° E)",
+    "Images with extracted images",
     "Personality rights warning",
     "Supported by Wikimedia Deutschland",
     "Supported by Wikimedia Österreich in 2026",
@@ -1205,6 +1259,7 @@
     "CC-BY-SA-4.0",
     "Files with coordinates missing SDC location of creation (52° N, 2° W)",
     "Flickr images reviewed by FlickreviewR 2",
+    "Images with extracted images",
     "Media lacking a description",
     "Mercedes-AMG F1 W17 E Performance of Andrea Kimi Antonelli",
     "Pages using Flickr template with incorrect parameter"
@@ -1239,6 +1294,7 @@
     "Ferrari SF-26 of Charles Leclerc",
     "Files with coordinates missing SDC location of creation (52° N, 2° W)",
     "Flickr images reviewed by FlickreviewR 2",
+    "Images with extracted images",
     "Media lacking a description",
     "Pages using Flickr template with incorrect parameter"
    ]
@@ -1303,8 +1359,6 @@
    "categories": [
     "2026 Dutch Grand Prix",
     "CC-BY-SA-4.0",
-    "Creative Commons Attribution-Share Alike 4.0 missing SDC copyright license",
-    "Creative Commons Attribution-Share Alike missing SDC copyright status",
     "Files by User:Stepro",
     "Files with coordinates missing SDC location of creation (52° N, 4° E)",
     "Lando Norris in 2026",
@@ -1340,11 +1394,10 @@
    "categories": [
     "2026 Dutch Grand Prix",
     "CC-BY-SA-4.0",
-    "Creative Commons Attribution-Share Alike 4.0 missing SDC copyright license",
-    "Creative Commons Attribution-Share Alike missing SDC copyright status",
     "Files by User:Stepro",
     "Files with coordinates missing SDC location of creation (52° N, 4° E)",
     "George Russell in 2026",
+    "Images with extracted images",
     "Personality rights warning",
     "Supported by Wikimedia Deutschland",
     "Supported by Wikimedia Österreich in 2026",
@@ -1379,6 +1432,7 @@
     "CC-BY-SA-4.0",
     "Files by User:Stepro",
     "Files with coordinates missing SDC location of creation (52° N, 4° E)",
+    "Images with extracted images",
     "Lando Norris in 2026",
     "Personality rights warning",
     "Supported by Wikimedia Deutschland",
@@ -1636,11 +1690,9 @@
    "categories": [
     "2026 Belgian Grand Prix",
     "CC-BY-4.0",
-    "Creative Commons Attribution 4.0 missing SDC copyright license",
-    "Creative Commons Attribution missing SDC copyright status",
-    "Flickr images missing SDC copyright status",
     "Flickr images missing SDC inception",
     "Flickr images reviewed by FlickreviewR 2",
+    "Images with extracted images",
     "Media lacking a description",
     "Red Bull Racing RB22 of Max Verstappen"
    ]
@@ -1745,6 +1797,71 @@
     "Supported by Wikimedia Deutschland",
     "Supported by Wikimedia Österreich in 2026",
     "Uploaded with LrMediaWiki"
+   ]
+  },
+  {
+   "id": "winner-qat-race",
+   "role": "winner",
+   "key": "QAT-race",
+   "file": "winner-qat-race.jpg",
+   "width": 960,
+   "height": 640,
+   "caption": "Antonelli · 2026 Italian GP",
+   "author": "Gzzz",
+   "authorFull": "Gzzz",
+   "license": "CC BY-SA 4.0",
+   "licenseFamily": "CC BY-SA",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Antonelli_Italian_Grand_Prix_2026.jpg",
+   "title": "File:Antonelli Italian Grand Prix 2026.jpg",
+   "date": "2026-09-06 07:40:05",
+   "restrictions": "",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "changes": "resized; shown cropped",
+   "description": "Kimi Antonelli at the 2026 Italian Formula 1 Grand Prix.",
+   "categories": [
+    "2026 Italian Grand Prix",
+    "CC-BY-SA-4.0",
+    "Creative Commons Attribution-Share Alike 4.0 missing SDC copyright license",
+    "Creative Commons Attribution-Share Alike missing SDC copyright status",
+    "Files with coordinates missing SDC location of creation",
+    "Images with extracted images",
+    "Mercedes-AMG F1 W17 E Performance of Andrea Kimi Antonelli",
+    "Self-published work",
+    "Self-published work missing SDC copyright license"
+   ]
+  },
+  {
+   "id": "winner-abu-race",
+   "role": "winner",
+   "key": "ABU-race",
+   "file": "winner-abu-race.jpg",
+   "width": 960,
+   "height": 640,
+   "caption": "Verstappen · 2026 Australian GP practice",
+   "author": "Yu Chu Chin",
+   "authorFull": "Yu Chu Chin",
+   "license": "CC BY-SA 4.0",
+   "licenseFamily": "CC BY-SA",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Red_Bull_Racing_RB22_of_Max_Verstappen_(028A8078).jpg",
+   "title": "File:Red Bull Racing RB22 of Max Verstappen (028A8078).jpg",
+   "date": "2026-03-06",
+   "restrictions": "",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "changes": "resized; shown cropped",
+   "description": "Free Practice session of the 2026 Australian Grand Prix.",
+   "categories": [
+    "2026 Australian Grand Prix",
+    "Australia photographs taken on 2026-03-06",
+    "CC-BY-SA-4.0",
+    "Red Bull Racing RB22 of Max Verstappen"
    ]
   }
  ]

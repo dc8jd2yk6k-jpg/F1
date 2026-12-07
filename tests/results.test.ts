@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { CHAMPION, CLINCHED_AT, DRIVERS, EVENTS, OFFICIAL, RACES_TO_SPARE, RACE_POINTS, SEASON, SPRINT_POINTS, teamAt } from '../src/leaderboard/data';
-import { FINAL, TABLES, rowAfter } from '../src/leaderboard/model';
+import { CHAMPION, CLINCHED_AT, DRIVERS, EVENTS, OFFICIAL, RACES_TO_SPARE, RACE_POINTS, SEASON, SEASON_COMPLETE, SPRINT_POINTS, teamAt } from '../src/leaderboard/data';
+import { FINAL, P2, P2_SECURED_AT, TABLES, rowAfter } from '../src/leaderboard/model';
 
 // The data must reproduce the official championship exactly, or it doesn't ship.
 
@@ -58,14 +58,25 @@ describe('championship model', () => {
 
   it('counts wins and podiums from Grands Prix only', () => {
     const ant = FINAL.find((r) => r.code === 'ANT')!;
-    expect(ant.wins).toBe(9);
+    // China, Japan, Miami, Canada, Monaco, Belgium, Italy, Madrid, Austin, Qatar.
+    expect(ant.wins).toBe(10);
     expect(FINAL.find((r) => r.code === 'RUS')!.sprintWins).toBe(3);
   });
 
-  it('breaks ties by countback (Russell/Norris on 264: equal wins, Russell more seconds; Bortoleto/Hülkenberg on 14)', () => {
-    const tied = (pts: number) => FINAL.filter((r) => r.points === pts).map((r) => r.code);
+  it('breaks ties by countback (after Las Vegas: Russell/Norris on 264, equal wins, Russell more seconds)', () => {
+    const k = EVENTS.findIndex((e) => e.code === 'LVG');
+    const tied = (pts: number) => TABLES[k + 1].filter((r) => r.points === pts).map((r) => r.code);
     expect(tied(264)).toEqual(['RUS', 'NOR']);
     expect(tied(14)).toEqual(['BOR', 'HUL']);
+  });
+
+  it('settles the final table: Verstappen second, secured in Qatar', () => {
+    expect(SEASON_COMPLETE).toBe(true);
+    expect(FINAL.reduce((s, r) => s + r.points, 0)).toBe(23 * 101 + 6 * 36);
+    expect(P2).toBe('VER');
+    expect(EVENTS[P2_SECURED_AT!].code).toBe('QAT');
+    // Not yet after Las Vegas: 37 ahead of Hamilton with 50 points left.
+    expect(P2_SECURED_AT).toBeGreaterThan(EVENTS.findIndex((e) => e.code === 'LVG'));
   });
 
   it('dates the title to the round it was clinched in, with the races to spare as of then', () => {

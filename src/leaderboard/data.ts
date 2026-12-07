@@ -77,5 +77,12 @@ export const RACES_TO_SPARE: number | null = (() => {
   const ev = CLINCHED_AT ? EVENTS.find((e) => e.code === CLINCHED_AT && e.type === 'race') : undefined;
   return ev ? season.totalRounds - ev.round : null;
 })();
-export const RACES_LEFT = season.remaining.length;
+export interface Upcoming { round: number; code: string; name: string; date: string; venue?: string }
+/** Rounds still to run (empty once the season is over). */
+export const REMAINING = season.remaining as Upcoming[];
+export const RACES_LEFT = REMAINING.length;
 export const POINTS_LEFT = RACES_LEFT * RACE_POINTS[0] + season.sprintsRemaining * SPRINT_POINTS[0];
+/** "Mexico City" for the Mexico City Grand Prix. */
+export const placeOf = (ev: { name: string }) => ev.name.replace(/ Grand Prix$/, '');
+/** Every round has been run: the table is final. */
+export const SEASON_COMPLETE = RACES_LEFT === 0 && season.sprintsRemaining === 0;

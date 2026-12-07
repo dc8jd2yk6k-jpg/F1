@@ -1,43 +1,45 @@
 # F1 · 2026, race by race
 
-**A music video for "F1": the 2026 Formula 1 drivers' championship as a dynamic leaderboard.** All 25 drivers re-rank round by round, from Melbourne to Las Vegas, cut to the song. It ends on the fight for second place.
+**A music video for "F1": the 2026 Formula 1 drivers' championship as a dynamic leaderboard.** All 25 drivers re-rank round by round, from Melbourne to Abu Dhabi, cut to the song. It ends on the fight for second place, and its answer.
 
 ![Contact sheet: one frame per bar](docs/stills/contact-sheet.jpg)
 
-After 21 rounds, **Kimi Antonelli is the 2026 world champion**: he clinched the title with third place in Mexico City, with four races to spare, and has 402 points. Behind him, **four drivers are separated by 40 points** with two races (50 points) left: Verstappen 304, Hamilton 267, Russell 264, Norris 264. The video shows how every one of those points was scored, race by race and sprint by sprint, and ends where the season stands: **P2 — ?**
+The season is complete. **Kimi Antonelli is the 2026 world champion** on 442 points: he clinched the title with third place in Mexico City, with four races to spare. **Max Verstappen finished second** on 341, 47 points clear of Russell; he made second place safe in Qatar, with one race left. Behind him, Russell (294), Norris (284) and Hamilton (283) were split by 11 points. The video shows how every one of those points was scored, race by race and sprint by sprint, and ends on the question it used to leave open: **P2 — Verstappen**.
 
 | | |
 |---|---|
 | Length | 3:13.7, 1920×1080, 30 fps, H.264 + AAC 320 kbps |
 | Sound | The song, with the F1 start-light tone on each lamp and a real F1 launch at lights out mixed on top; the song itself is untouched |
-| Data | Every points-scoring classification of 2026: 21 GPs and 6 sprints, verified against the official standings |
+| Data | Every points-scoring classification of 2026: all 23 GPs and 6 sprints, verified against the official final standings |
 | Engine | TypeScript, Canvas2D leaderboard over a Three.js HDR backdrop, deterministic per frame |
 | Renderer | Headless Chromium (software WebGL), parallel workers, resumable chunks, x264 |
 | Analysis | Python + librosa: 110 BPM bar grid, section map, envelopes |
 | Brand marks | F1 and team logos from [simple-icons](https://simpleicons.org) (CC0 path data), drawn as vectors |
-| Photos | 53 photographs from Wikimedia Commons (CC0, PD, CC BY, CC BY-SA), each credited on screen; see [`CREDITS.md`](CREDITS.md) |
+| Photos | 56 photographs from Wikimedia Commons (CC0, PD, CC BY, CC BY-SA), each credited on screen; see [`CREDITS.md`](CREDITS.md) |
 
 | | |
 |---|---|
 | ![Cold open: the start-light gantry](docs/stills/00-cold-open.jpg) | ![The grid, just before lights out](docs/stills/01-grid.jpg) |
 | ![Round 1, Australia, with the podium photo](docs/stills/02-australia.jpg) | ![Summer break](docs/stills/05-summer-break.jpg) |
-| ![The fight for P2, as cumulative points](docs/stills/10-p2-chart.jpg) | ![The finish: 40 points between P2 and P5](docs/stills/11-the-finish.jpg) |
+| ![The fight for P2, as cumulative points](docs/stills/10-p2-chart.jpg) | ![The finish: Verstappen second by 47 points](docs/stills/11-the-finish.jpg) |
 
 ## The data, verified
 
 All per-event data is in [`src/data/results.json`](src/data/results.json), with sources listed for every event. The roster, calendar and official standings are in [`src/data/season.json`](src/data/season.json). Nothing ships unless `npm test` passes these checks:
 
-- **Per driver:** each of the 25 drivers' summed points equals the official standings after the Las Vegas GP. That is 2,337 points = 21 × 101 + 6 × 36.
+- **Per driver:** each of the 25 drivers' summed points equals the official final standings, after the Abu Dhabi GP. That is 2,539 points = 23 × 101 + 6 × 36.
 - **Checkpoint:** the post-Singapore totals match for the top six.
-- **Constructors:** the Mercedes 666, Ferrari 517, Red Bull 440 and McLaren 431 totals match, with stand-in stints attributed correctly.
+- **Constructors:** the final Mercedes 736, Ferrari 545, Red Bull 485 and McLaren 484 totals match, with stand-in stints attributed correctly.
 - **Points scales:** every event uses the exact scale, with no duplicate drivers.
-- **Final order:** the order matches the official table, including countback on ties (Russell and Norris are both on 264; they have three wins each, and Russell has more second places).
+- **Final order:** the order matches the official table, including countback on ties (after Las Vegas, Russell and Norris were both on 264; they had three wins each, and Russell had more second places).
+- **Second place:** computed from the data, not typed in. Verstappen's lead over third first beat every point still on offer after Qatar (316 to Russell's 282, with 25 left).
 
 Two facts surfaced along the way:
 - **Calendar.** 2026 has **23 rounds**: the Bahrain GP was re-run at Sepang, Malaysia, as Round 16.
 - **Stand-ins.** Lawson raced for Red Bull, and Tsunoda for Racing Bulls, while Hadjar recovered from a wrist injury.
 - **Mexico City.** The final classification came after post-race penalties. Piastri (10 s, for hitting Lindblad), Gasly (30 s) and Colapinto (10 s, both for not slowing under yellow flags) all dropped out of the points. That put Lawson, Bortoleto, Hadjar and Haas reserve Ryo Hirakawa, who was standing in for Ocon, into P7–P10. The Alpine penalties came after this video first added the round, so the data has since been corrected.
 - **Haas.** Ocon didn't race again after Mexico City. F2 driver Rafael Câmara took his seat from São Paulo on, the season's 25th driver.
+- **Abu Dhabi.** Norris finished fifth after a 5-second penalty for leaving the track and gaining an advantage. The official result is subject to McLaren's notice of intention to appeal it. An upheld appeal would put Norris ahead of Russell in that race only, changing neither second nor third in the championship. In the constructors' table, where Red Bull leads McLaren 485 to 484, it would swap the two.
 
 ## Cut to the song
 
@@ -49,11 +51,11 @@ The track is instrumental: 110 BPM in D minor, turning to D major in the outro. 
 | 6 | bass drop | **lights out**: a Ferrari F60 launches on the drop as the grid slots launch into the table, **Round 1, Australia** |
 | 6–36 | verse, hook | rounds 1–11 and their sprints; every round starts on a downbeat |
 | 36–40 | the dip | **summer break**: the table holds |
-| 40–58 | hook | rounds 12–21, Zandvoort to Las Vegas, a little quicker after the break (1.5 bars a round); Antonelli clinches the title in Mexico City, bar 53 |
-| 58–61 | | **today**: Antonelli champion, the P2 fight bracketed, 2 rounds left |
+| 40–59 | hook | rounds 12–23, Zandvoort to Abu Dhabi, quicker after the break (1.25–1.5 bars a round); Antonelli clinches the title in Mexico City (bar 51), Verstappen makes P2 safe in Qatar, and Abu Dhabi closes the season on a downbeat (bar 57) |
+| 59–61 | | **final**: Antonelli champion, Verstappen second by 47, the final top three |
 | 61–67 | breakdown | **the fight for P2**: every score of the four contenders, as strips |
-| 67–83 | breakdown | **cumulative points, replayed**: four racing lines, one event per half bar, a card per bass pulse, then a zoom to the finish (304 · 267 · 264 · 264) |
-| 83–end | D major | the table as it stands, a gold backdrop, **P2 — ?** |
+| 67–83 | breakdown | **cumulative points, replayed**: four racing lines, one event per half bar, a card per bass pulse, then a zoom to the finish (341 · 294 · 284 · 283) |
+| 83–end | D major | the final table, a gold backdrop, and the question answered: **P2 — Verstappen** |
 
 There's no camera shake and no beat-pumped flashing. Sync comes from timing: each round lands on its downbeat, the bars grow, and then the rows re-sort. Full reasoning is in [`docs/creative-brief.md`](docs/creative-brief.md).
 

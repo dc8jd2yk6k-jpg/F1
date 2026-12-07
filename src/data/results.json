@@ -1,7 +1,7 @@
 {
  "season": 2026,
- "asOf": "2026-11-22",
- "note": "Points scorers per event (races: top 10, sprints: top 8). Verified: per-driver sums equal the official standings after the Las Vegas GP for every driver; post-Singapore checkpoint also matches.",
+ "asOf": "2026-12-07",
+ "note": "Points scorers per event (races: top 10, sprints: top 8). Verified: per-driver sums equal the official standings after the final round, the Abu Dhabi GP for every driver; post-Singapore checkpoint also matches.",
  "events": [
   {
    "round": 1,
@@ -1685,6 +1685,133 @@
     "https://f1i.com/news/578493-2026-las-vegas-grand-prix-race-results.html"
    ],
    "note": "Final classification: Leclerc +10 s for causing a collision (P10), Hadjar +10 s for driving unnecessarily slowly under the Safety Car (P15)."
+  },
+  {
+   "round": 22,
+   "code": "QAT",
+   "name": "Qatar Grand Prix",
+   "venue": "Lusail International Circuit, Lusail",
+   "date": "2026-11-29",
+   "type": "race",
+   "classification": [
+    {
+     "driver": "ANT",
+     "pos": 1,
+     "pts": 25
+    },
+    {
+     "driver": "RUS",
+     "pos": 2,
+     "pts": 18
+    },
+    {
+     "driver": "PIA",
+     "pos": 3,
+     "pts": 15
+    },
+    {
+     "driver": "VER",
+     "pos": 4,
+     "pts": 12
+    },
+    {
+     "driver": "NOR",
+     "pos": 5,
+     "pts": 10
+    },
+    {
+     "driver": "HAM",
+     "pos": 6,
+     "pts": 8
+    },
+    {
+     "driver": "LEC",
+     "pos": 7,
+     "pts": 6
+    },
+    {
+     "driver": "HAD",
+     "pos": 8,
+     "pts": 4
+    },
+    {
+     "driver": "LAW",
+     "pos": 9,
+     "pts": 2
+    },
+    {
+     "driver": "BOR",
+     "pos": 10,
+     "pts": 1
+    }
+   ],
+   "sources": [
+    "https://www.formula1.com/en/results/2026/races/1301/qatar/race-result"
+   ]
+  },
+  {
+   "round": 23,
+   "code": "ABU",
+   "name": "Abu Dhabi Grand Prix",
+   "venue": "Yas Marina Circuit, Abu Dhabi",
+   "date": "2026-12-06",
+   "type": "race",
+   "classification": [
+    {
+     "driver": "VER",
+     "pos": 1,
+     "pts": 25
+    },
+    {
+     "driver": "PIA",
+     "pos": 2,
+     "pts": 18
+    },
+    {
+     "driver": "ANT",
+     "pos": 3,
+     "pts": 15
+    },
+    {
+     "driver": "RUS",
+     "pos": 4,
+     "pts": 12
+    },
+    {
+     "driver": "NOR",
+     "pos": 5,
+     "pts": 10
+    },
+    {
+     "driver": "HAM",
+     "pos": 6,
+     "pts": 8
+    },
+    {
+     "driver": "LEC",
+     "pos": 7,
+     "pts": 6
+    },
+    {
+     "driver": "HAD",
+     "pos": 8,
+     "pts": 4
+    },
+    {
+     "driver": "GAS",
+     "pos": 9,
+     "pts": 2
+    },
+    {
+     "driver": "BEA",
+     "pos": 10,
+     "pts": 1
+    }
+   ],
+   "sources": [
+    "https://www.formula1.com/en/results/2026/races/1302/abu-dhabi/race-result"
+   ],
+   "note": "Classification after penalties: Norris +5 s for leaving the track and gaining an advantage (P5), Lawson +5 s for track limits (P13). Official result subject to McLaren's notice of intention to appeal Norris's penalty; an upheld appeal would move Norris ahead of Russell in this race only, changing neither P2 nor P3 in the championship."
   }
  ]
 }

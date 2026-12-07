@@ -4,12 +4,12 @@ import { EVENTS } from './data';
 import { TABLES } from './model';
 
 // The season, cut to the song. Each scoring event owns a span of bars and
-// starts on a beat (downbeat or mid-bar): a Grand Prix gets 2–3 bars before
-// the summer break and 1.5–2 after it (Mexico City, where the title was
-// decided, and the latest round keep 2), a sprint 1. Two holds are written
-// into the music:
+// starts on a beat: a Grand Prix gets 2–3 bars before the summer break and
+// 1.25–1.5 after it, the run to the flag; Mexico City (the title) and Abu
+// Dhabi (the finale) keep 2 and start on downbeats. A sprint gets 1. Two
+// holds are written into the music:
 //   bars 36–40 — the song's dip is F1's summer break (after Hungary)
-//   bars 58–61 — after the latest round: the standings as they are today
+//   bars 59–61 — after the latest round: the standings as they are (final)
 // Bars grow and rows re-rank over the first part of each span, then hold, so
 // the eye can read the result before the next round lands.
 
@@ -38,16 +38,18 @@ const PLAN: [code: string, type: 'race' | 'sprint', bar: number, bars: number][]
   ['HUN', 'race', 33.5, 2.5],
   ['NED', 'sprint', 40, 1],
   ['NED', 'race', 41, 1.5],
-  ['ITA', 'race', 42.5, 1.5],
-  ['MAD', 'race', 44, 1.5],
-  ['AZE', 'race', 45.5, 1.5],
-  ['MAS', 'race', 47, 1.5],
-  ['SIN', 'sprint', 48.5, 1],
-  ['SIN', 'race', 49.5, 1.5],
-  ['USA', 'race', 51, 1.5],
-  ['MEX', 'race', 52.5, 2],
-  ['BRA', 'race', 54.5, 1.5],
-  ['LVG', 'race', 56, 2],
+  ['ITA', 'race', 42.5, 1.25],
+  ['MAD', 'race', 43.75, 1.25],
+  ['AZE', 'race', 45, 1.25],
+  ['MAS', 'race', 46.25, 1.25],
+  ['SIN', 'sprint', 47.5, 1],
+  ['SIN', 'race', 48.5, 1.25],
+  ['USA', 'race', 49.75, 1.25],
+  ['MEX', 'race', 51, 2],
+  ['BRA', 'race', 53, 1.25],
+  ['LVG', 'race', 54.25, 1.25],
+  ['QAT', 'race', 55.5, 1.5],
+  ['ABU', 'race', 57, 2],
 ];
 
 export const SLOTS: Slot[] = PLAN.map(([code, type, bar, bars]) => {
@@ -57,7 +59,7 @@ export const SLOTS: Slot[] = PLAN.map(([code, type, bar, bars]) => {
 });
 
 export const SUMMER_BREAK = { from: 36, to: 40 };
-export const TODAY = { from: 58, to: 61 };
+export const TODAY = { from: 59, to: 61 };
 export const SEASON_START_BAR = SLOTS[0].bar;
 
 /** Fraction of a slot over which points grow and ranks move. */

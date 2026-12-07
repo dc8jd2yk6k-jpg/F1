@@ -1,6 +1,7 @@
 import { clamp, easeOutCubic, smoothstep } from '../engine/math';
 import type { Overlay } from '../overlay/Overlay';
-import { EVENTS, SEASON, type SeasonEvent, driver, shortDate, teamAt, teamColor } from './data';
+import { EVENTS, REMAINING, SEASON, type SeasonEvent, driver, driverColor, shortDate, teamAt, teamColor } from './data';
+import { FINAL } from './model';
 import { F1_MARK, drawMark, drawTeamTile } from './logos';
 
 // Header, round strip, the "this weekend" classification panel and the
@@ -90,7 +91,7 @@ export function drawWeekend(ui: Overlay, ev: SeasonEvent, age: number, alpha = 1
 /** Remaining rounds of the calendar as empty slots. */
 export function drawRemaining(ui: Overlay, x: number, y: number, age: number, alpha = 1) {
   if (alpha <= 0) return;
-  SEASON.remaining.forEach((r, i) => {
+  REMAINING.forEach((r, i) => {
     const ra = alpha * easeOutCubic(clamp((age - i * 0.08) / 0.3));
     const yy = y + i * 54;
     ui.rect(x, yy, PANEL_W, 44, '#ffffff', 0.04 * ra);
@@ -98,6 +99,22 @@ export function drawRemaining(ui: Overlay, x: number, y: number, age: number, al
     ui.text(r.name.toUpperCase(), x + 70, yy + 29, { font: 'title', size: 19, weight: 700, tracking: 0.03, alpha: ra });
     ui.text(shortDate(r.date), x + PANEL_W - 52, yy + 29, { font: 'mono', size: 15, weight: 700, align: 'right', color: '#8d96a6', alpha: ra });
     ui.text('?', x + PANEL_W - 14, yy + 30, { font: 'mono', size: 18, weight: 700, align: 'right', color: '#F5C542', alpha: ra });
+  });
+}
+
+/** The final top three, in the same rows the remaining rounds used. */
+export function drawFinalPodium(ui: Overlay, x: number, y: number, age: number, alpha = 1) {
+  if (alpha <= 0) return;
+  FINAL.slice(0, 3).forEach((r, i) => {
+    const ra = alpha * easeOutCubic(clamp((age - i * 0.08) / 0.3));
+    const yy = y + i * 54;
+    const d = driver(r.code);
+    ui.rect(x, yy, PANEL_W, 44, '#ffffff', (i === 1 ? 0.08 : 0.04) * ra);
+    ui.text(`P${i + 1}`, x + 14, yy + 29, { font: 'mono', size: 16, weight: 700, color: i === 1 ? '#F5C542' : '#6f7a8c', alpha: ra });
+    ui.rect(x + 62, yy + 10, 4, 24, driverColor(r.code), ra);
+    drawTeamTile(ui, d.team, x + 74, yy + 22, 22, ra);
+    ui.text(d.last.toUpperCase(), x + 112, yy + 29, { font: 'title', size: 19, weight: 700, tracking: 0.03, color: i === 1 ? '#F5C542' : '#ffffff', alpha: ra });
+    ui.text(String(r.points), x + PANEL_W - 14, yy + 29, { font: 'mono', size: 17, weight: 700, align: 'right', color: '#c9ced8', alpha: ra });
   });
 }
 

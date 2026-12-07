@@ -1,16 +1,16 @@
 import type { Act, Engine, FrameCtx } from '../engine/Engine';
 import { clamp, easeInOutCubic, easeOutCubic, lerp, smoothstep } from '../engine/math';
-import { CHAMPION, EVENTS, RACES_LEFT, driver, driverColor } from '../leaderboard/data';
+import { CHAMPION, EVENTS, RACES_LEFT, SEASON_COMPLETE, driver, driverColor, placeOf } from '../leaderboard/data';
 import { drawBoard } from '../leaderboard/Board';
 import { drawTeamTile } from '../leaderboard/logos';
-import { FINAL, pointsByEvent, pointsSince } from '../leaderboard/model';
+import { FINAL, P2, P2_MARGIN, P2_SECURED_AT, pointsByEvent, pointsSince } from '../leaderboard/model';
 import { drawTitleHeader } from '../leaderboard/Panels';
 import { autoTop, drawPointsChart } from '../leaderboard/PointsChart';
-import { TODAY, stateAt } from '../leaderboard/schedule';
+import { stateAt } from '../leaderboard/schedule';
 import type { Overlay } from '../overlay/Overlay';
 import { drawBackdropCredit } from '../photos/credits';
 import { drawCover, photoFor } from '../photos/photos';
-import { FINALE_PHOTO, zoomAt } from '../photos/venues';
+import { FINALE_FROM, FINALE_PHOTO, zoomAt } from '../photos/venues';
 import { backdrop, calmPost } from './common';
 
 // Bars 61–82, the breakdown: the fight for P2, up close. The board narrows
@@ -19,8 +19,8 @@ import { backdrop, calmPost } from './common';
 // (bar 67) the strips give way to a chart of cumulative points: the season
 // replays as four racing lines, one event per half bar, and on each pulse
 // (67, 71, 75, 79) one driver is brought forward with what the data says
-// about them. Then the view closes in on the finish: places 2–5 and the gap
-// between them, as the official table has it today.
+// about them. Then the view closes in on the finish: places 2–5 as the
+// official table has them (once the season is over, the margin for P2).
 
 const CONTENDERS = FINAL.slice(1, 5);
 const PULSES = [67, 71, 75, 79];
@@ -32,9 +32,16 @@ const BLOCK_H = 214;
 const COL_W = STRIP_W / EVENTS.length;
 const MAX_H = 112;
 
-/** The chart: axes draw on at bar 67, then one event every half bar from 67.5, then the zoom to the finish once the last event is in. */
-const CHART_END = 67.5 + 0.5 * EVENTS.length;
-export const CHART = { in: 67, start: 67.5, step: 0.5, zoom: [CHART_END, CHART_END + 0.8] as const };
+/**
+ * The chart: axes draw on at bar 67, then one event every half bar from 67.5
+ * (a little faster when the season has more events than fit by bar 80.5), then
+ * the zoom to the finish once the last event is in, leaving time to read it.
+ */
+const STEP = Math.min(0.5, (80.5 - 67.5) / EVENTS.length);
+const CHART_END = 67.5 + STEP * EVENTS.length;
+export const CHART = { in: 67, start: 67.5, step: STEP, zoom: [CHART_END, CHART_END + 0.8] as const };
+/** Where second place was settled, once it has been. */
+const SECURED = P2_SECURED_AT !== null ? EVENTS[P2_SECURED_AT] : null;
 
 const since = Object.fromEntries(CONTENDERS.map((r) => [r.code, pointsSince(r.code, BREAK_AT)]));
 const mostSince = Math.max(...Object.values(since));
@@ -48,7 +55,7 @@ export class P2Fight implements Act {
     calmPost(post);
     // The finale venue from the "today" hold dissolves away: this act is about the drivers.
     const plate = 1 - smoothstep(61, 61.8, bar);
-    backdrop(f, 0, 0.05, [{ photo: FINALE_PHOTO, alpha: plate, zoom: zoomAt(bar - TODAY.from) }]);
+    backdrop(f, 0, 0.05, [{ photo: FINALE_PHOTO, alpha: plate, zoom: zoomAt(bar - FINALE_FROM) }]);
     drawBackdropCredit(ui, FINALE_PHOTO, plate);
 
     // Hand-off from the full board: everyone but places 2–5 steps back.
@@ -59,7 +66,9 @@ export class P2Fight implements Act {
     }
     const a = smoothstep(61.4, 61.9, bar);
     const spread = CONTENDERS[0].points - CONTENDERS[CONTENDERS.length - 1].points;
-    drawTitleHeader(ui, 'THE FIGHT FOR P2', `${CONTENDERS.length} DRIVERS · ${spread} POINTS · ${RACES_LEFT} RACES LEFT`, bar - 61.4, a);
+    drawTitleHeader(ui, SEASON_COMPLETE ? 'THE FIGHT FOR P2 · FINAL' : 'THE FIGHT FOR P2',
+      SEASON_COMPLETE ? `${driver(P2).last.toUpperCase()} TAKES IT BY ${P2_MARGIN} POINTS` : `${CONTENDERS.length} DRIVERS · ${spread} POINTS · ${RACES_LEFT} RACES LEFT`,
+      bar - 61.4, a);
     if (a <= 0) return;
 
     this.credits(ui, a * smoothstep(61.8, 62.4, bar));
@@ -106,11 +115,20 @@ export class P2Fight implements Act {
     // The finish, in gold.
     const fa = smoothstep(CHART.zoom[1] - 0.3, CHART.zoom[1] + 0.1, bar);
     if (fa > 0) {
-      ui.text(`${spread} POINTS`, 170, 300, { font: 'display', size: 96, weight: 900, color: '#F5C542', alpha: fa });
-      ui.text(`BETWEEN P2 AND P5 · ${CONTENDERS.map((r) => r.points).join(' · ')}`, 174, 340, {
-        font: 'mono', size: 16, weight: 700, tracking: 0.14, color: '#F5C542', alpha: fa,
-      });
-      ui.text(`${RACES_LEFT} RACES LEFT`, 174, 368, { font: 'mono', size: 16, weight: 700, tracking: 0.14, color: '#c9ced8', alpha: fa });
+      if (SEASON_COMPLETE) {
+        ui.text(`${P2_MARGIN} POINTS`, 170, 300, { font: 'display', size: 96, weight: 900, color: '#F5C542', alpha: fa });
+        ui.text(CONTENDERS.map((r) => `${driver(r.code).last.toUpperCase()} ${r.points}`).join(' · '), 174, 340, {
+          font: 'mono', size: 16, weight: 700, tracking: 0.14, color: '#F5C542', alpha: fa,
+        });
+        const sub = SECURED ? `P2 SECURED IN ${placeOf(SECURED).toUpperCase()}, ROUND ${SECURED.round} · FINAL` : 'FINAL';
+        ui.text(sub, 174, 368, { font: 'mono', size: 16, weight: 700, tracking: 0.14, color: '#c9ced8', alpha: fa });
+      } else {
+        ui.text(`${spread} POINTS`, 170, 300, { font: 'display', size: 96, weight: 900, color: '#F5C542', alpha: fa });
+        ui.text(`BETWEEN P2 AND P5 · ${CONTENDERS.map((r) => r.points).join(' · ')}`, 174, 340, {
+          font: 'mono', size: 16, weight: 700, tracking: 0.14, color: '#F5C542', alpha: fa,
+        });
+        ui.text(`${RACES_LEFT} RACES LEFT`, 174, 368, { font: 'mono', size: 16, weight: 700, tracking: 0.14, color: '#c9ced8', alpha: fa });
+      }
     }
   }
 

@@ -60,7 +60,15 @@ Rounds 20 and 21 are in: Norris won in São Paulo, Verstappen in Las Vegas. To f
 
 Two corrections came with the update. Mexico City's classification changed after post-race penalties for Gasly and Colapinto, so its points now go to Lawson, Bortoleto, Hadjar and Hirakawa. Haas replaced Ocon with Rafael Câmara, so the table has 25 rows. The fight for second has a new shape: Verstappen 304, then Hamilton 267, Russell 264 and Norris 264, with 50 points left. Leclerc, on 250, can no longer reach second, so Norris takes his line in the chart.
 
-The new photos are a 2022 race-weekend aerial of Interlagos and, on the winner cards, Norris celebrating his Zandvoort win and Verstappen in Bahrain, captioned as such. Commons has no free photo from either race yet. It also has no usable photo of the Las Vegas circuit, only track maps and close-ups of cars, so that round plays over the plain backdrop instead of borrowing another venue.
+The new photos are a 2022 race-weekend aerial of Interlagos and, on the winner cards, Norris celebrating his Zandvoort win and Verstappen in Austria, captioned as such. Commons has no free photo from either race yet. It also has no usable photo of the Las Vegas circuit, only track maps and close-ups of cars, so that round plays over the plain backdrop instead of borrowing another venue.
+
+### Revision 8: final results
+
+The season is over, and the question the video was built around has its answer. Antonelli won in Qatar and Verstappen in Abu Dhabi. Verstappen finished second on 341, 47 points clear of Russell. He made it safe in Qatar: 316 to Russell's 282, with 25 points left. The ending now resolves it. A question mark lands where it always did, gives way to **VERSTAPPEN**, and underneath sit his total, his margin and where he secured it. Every part of that line comes from the data.
+
+Two more rounds fit by quickening the run after the summer break to 1.25–1.5 bars a round. Mexico City and Abu Dhabi keep 2 bars each and start on downbeats. The "today" hold becomes a two-bar **final** hold with the top three. The P2 chart replays all 29 events a little faster, so the finish still has time to read. Its four lines are now Verstappen, Russell, Norris and Hamilton, places 2–5 in the final table.
+
+Qatar's backdrop is the Lusail circuit's own gantry at night (a 2013 photo). Abu Dhabi's is the Yas Marina night shot that already closed the video, so that last shot now carries on from the final round into the ending. Commons still has no free photo from these races. The winner cards show Antonelli at Monza and Verstappen in Melbourne practice, captioned as such.
 
 ## Structure: the season mapped onto the song
 
@@ -70,11 +78,11 @@ The new photos are a 2022 race-weekend aerial of Interlagos and, on the winner c
 | 6 | Bass drop | **Lights out.** The lamps cut on the downbeat, a real F1 car launches on the drop, and each grid slot launches into its row of the table. **Round 1, Australia** |
 | 6–36 | Verse → Hook 1 | Rounds 1–11 with their sprints. A Grand Prix takes 2–3 bars, a sprint 1. Bars grow first, then rows re-sort |
 | 36–40 | **The dip** | **Summer break.** The table holds; Grand Prix wins so far; Antonelli leads by 50 |
-| 40–58 | Hook 2 | Rounds 12–21: Zandvoort to Las Vegas, including the Bahrain GP held at Sepang, 1.5 bars a round. In Mexico City (bars 52.5–54.5) a gold card marks the moment Antonelli clinches the title; from there his row is tagged CHAMPION |
-| 58–61 | Hook 2 end | **Today.** Antonelli is champion; the P2 places are bracketed: 4 drivers, 40 points. The 2 rounds still to run are listed |
-| 61–67 | Breakdown | **The fight for P2.** Verstappen, Hamilton, Russell and Norris, each with a strip of every score they made this season |
-| 67–83 | Breakdown | **Cumulative points, replayed.** The strips become four racing lines; the season replays one event per half bar, with portraits and live totals at the heads and gold dots for wins. On each bass pulse (67, 71, 75, 79) a card brings one driver forward. Once the last event is in (bar 81) the view closes in on the finish: 304 · 267 · 264 · 264, 40 points between P2 and P5 |
-| 83–end | D-major outro | The full table as it stands. The background warms to gold. **P2 — ?** Title card |
+| 40–59 | Hook 2 | Rounds 12–23: Zandvoort to Abu Dhabi, including the Bahrain GP held at Sepang, 1.25–1.5 bars a round. In Mexico City (bars 51–53) a gold card marks the moment Antonelli clinches the title; from there his row is tagged CHAMPION. Qatar (55.5) settles P2; Abu Dhabi (57) ends the season |
+| 59–61 | Hook 2 end | **Final.** Antonelli is champion; Verstappen's P2 is bracketed: +47 points, secured in Qatar. The final top three are listed |
+| 61–67 | Breakdown | **The fight for P2.** Verstappen, Russell, Norris and Hamilton, each with a strip of every score they made this season |
+| 67–83 | Breakdown | **Cumulative points, replayed.** The strips become four racing lines; the season replays one event every half bar or a little less, with portraits and live totals at the heads and gold dots for wins. On each bass pulse (67, 71, 75, 79) a card brings one driver forward. Once the last event is in (bar 80.5) the view closes in on the finish: 341 · 294 · 284 · 283, Verstappen second by 47 |
+| 83–end | D-major outro | The final table. The background warms to gold. **P2 — ?** resolves to **P2 — VERSTAPPEN**. Title card |
 
 ## Data
 

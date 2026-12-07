@@ -221,6 +221,28 @@
   ]
  },
  {
+  "id": "venue-qat",
+  "role": "venue",
+  "key": "QAT",
+  "title": "File:Title board LIS.JPG",
+  "caption": "Lusail International Circuit by night (2013)",
+  "focus": [
+   0.5,
+   0.45
+  ]
+ },
+ {
+  "id": "venue-abu",
+  "role": "venue",
+  "key": "ABU",
+  "title": "File:Yas Marina circuit by night.jpg",
+  "caption": "Yas Marina under lights (2010)",
+  "focus": [
+   0.5,
+   0.5
+  ]
+ },
+ {
   "id": "finale-yas-marina",
   "role": "finale",
   "key": "FINALE",
@@ -581,6 +603,28 @@
   "focus": [
    0.5,
    0.3
+  ]
+ },
+ {
+  "id": "winner-qat-race",
+  "role": "winner",
+  "key": "QAT-race",
+  "title": "File:Antonelli Italian Grand Prix 2026.jpg",
+  "caption": "Antonelli · 2026 Italian GP",
+  "focus": [
+   0.5,
+   0.5
+  ]
+ },
+ {
+  "id": "winner-abu-race",
+  "role": "winner",
+  "key": "ABU-race",
+  "title": "File:Red Bull Racing RB22 of Max Verstappen (028A8078).jpg",
+  "caption": "Verstappen · 2026 Australian GP practice",
+  "focus": [
+   0.5,
+   0.5
   ]
  }
 ]
